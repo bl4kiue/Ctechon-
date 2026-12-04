@@ -3,53 +3,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tech Store - Produtos</title>
+    <title>Ctechon - Produtos</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+    <!-- Cabeçalho do site -->
     <header>
-        <h1>Tech Store</h1>
-        <p>Produtos de tecnologia para o seu dia a dia</p>
+        <h1>Ctechon</h1>
+        <p>Confira nossos produtos.</p>
     </header>
 
+    <!-- Menu de navegação -->
     <nav>
-        <a href="index.html">Início</a> |
-        <a href="produtos.html">Produtos</a> |
+        <a href="index.html">Início</a>
+        <a href="produtos.html">Produtos</a>
         <a href="contato.html">Contato</a>
     </nav>
 
+    <!-- Conteúdo principal -->
     <main>
         <section>
             <h2>Nossos produtos</h2>
-            <article>
-                <h3>Teclado gamer</h3>
-                <p>Teclado gamer, ideal para jogar sem travamentos.</p>
-                <p>Preço: R$ 120,00</p>
-            </article>
-            <article>
-                <h3>Mouse gamer</h3>
-                <p>Mouse confortável para jogar o dia todo, com um bom sensor.</p>
-                <p>Preço: R$ 209,00</p>
-            </article>
-            <article>
-                <h3>Mouse para escritório</h3>
-                <p>Mouse resistente e duradouro para trabalhos longos, com estética clean para escritórios.</p>
-                <p>Preço: R$ 60,00</p>
-            </article>
-            <article>
-                <h3>Fone de ouvido</h3>
-                <p>Fone de ouvido com fio para usos pessoais.</p>
-                <p>Preço: R$ 40,00</p>
-            </article>
-            <article>
-                <h3>Headset</h3>
-                <p>Fone com microfone para jogos, aulas e reuniões.</p>
-                <p>Preço: R$ 150,00</p>
-            </article>
+            <p>Escolha um produto e adicione ao carrinho demonstrativo.</p>
+
+            <div class="produtos">
+                <article class="produto">
+                    <h3>Teclado gamer</h3>
+                    <p>Teclado gamer, ideal para jogar e estudar.</p>
+                    <p class="preco">R$ 120,00</p>
+                    <button onclick="adicionarProduto('Teclado gamer')">Adicionar</button>
+                </article>
+
+                <article class="produto">
+                    <h3>Mouse gamer</h3>
+                    <p>Mouse confortável para jogar o dia todo.</p>
+                    <p class="preco">R$ 209,00</p>
+                    <button onclick="adicionarProduto('Mouse gamer')">Adicionar</button>
+                </article>
+
+                <article class="produto">
+                    <h3>Mouse escritório</h3>
+                    <p>Mouse resistente para trabalhos e tarefas do dia a dia.</p>
+                    <p class="preco">R$ 60,00</p>
+                    <button onclick="adicionarProduto('Mouse escritório')">Adicionar</button>
+                </article>
+
+                <article class="produto">
+                    <h3>Fone de ouvido</h3>
+                    <p>Fone com fio para ouvir músicas e assistir conteúdos.</p>
+                    <p class="preco">R$ 40,00</p>
+                    <button onclick="adicionarProduto('Fone de ouvido')">Adicionar</button>
+                </article>
+
+                <article class="produto">
+                    <h3>Headset</h3>
+                    <p>Fone com microfone para jogos, aulas e reuniões.</p>
+                    <p class="preco">R$ 150,00</p>
+                    <button onclick="adicionarProduto('Headset')">Adicionar</button>
+                </article>
+            </div>
+
+            <p class="carrinho">Produtos adicionados: <span id="contador">0</span></p>
         </section>
     </main>
 
+    <!-- Rodapé -->
     <footer>
-        <p>&copy; 2026 Tech Store - Trabalho acadêmico</p>
+        <p>&copy; 2026 Ctechon - Trabalho acadêmico</p>
     </footer>
+
+    <script src="js/script.js"></script>
 </body>
 </html>

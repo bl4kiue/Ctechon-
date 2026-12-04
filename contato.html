@@ -3,44 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tech Store - Contato</title>
+    <title>Ctechon - Contato</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+    <!-- Cabeçalho do site -->
     <header>
-        <h1>Tech Store</h1>
-        <p>Produtos de tecnologia para o seu dia a dia</p>
+        <h1>Ctechon</h1>
+        <p>Estamos aqui para ajudar você.</p>
     </header>
 
+    <!-- Menu de navegação -->
     <nav>
-        <a href="index.html">Início</a> |
-        <a href="produtos.html">Produtos</a> |
+        <a href="index.html">Inicio</a>
+        <a href="produtos.html">Produtos</a>
         <a href="contato.html">Contato</a>
     </nav>
 
+    <!-- Conteúdo principal -->
     <main>
         <section>
-            <h2>Entre em contato</h2>
-            <p>Preencha os campos abaixo para enviar uma mensagem.</p>
-            <form action="#" method="post">
-                <p>
-                    <label for="nome">Nome:</label><br>
-                    <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
-                </p>
-                <p>
-                    <label for="email">E-mail:</label><br>
-                    <input type="email" id="email" name="email" placeholder="Digite seu e-mail" required>
-                </p>
-                <p>
-                    <label for="mensagem">Mensagem:</label><br>
-                    <textarea id="mensagem" name="mensagem" rows="5" cols="30" placeholder="Escreva sua mensagem" required></textarea>
-                </p>
+            <h2>Entre em contato conosco</h2>
+            <p>Preencha os campos abaixo para nos enviar uma mensagem.</p>
+
+            <form id="formContato">
+                <label for="nome">Nome:</label>
+                <input type="text" id="nome" name="nome" placeholder="Digite seu nome" required>
+
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" placeholder="Digite seu e-mail" required>
+
+                <label for="mensagem">Mensagem:</label>
+                <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva sua mensagem" required></textarea>
+
                 <button type="submit">Enviar mensagem</button>
             </form>
         </section>
     </main>
 
+    <!-- Rodapé -->
     <footer>
-        <p>&copy; 2026 Tech Store - Trabalho acadêmico</p>
+        <p>&copy; 2026 Ctechon - Trabalho acadêmico</p>
     </footer>
+
+    <script src="js/script.js"></script>
 </body>
 </html>
