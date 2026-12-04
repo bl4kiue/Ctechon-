@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ctechon - Gerenciar Produtos</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Ctechon</h1>
+        <p>Gerenciamento de produtos</p>
+    </header>
+
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="produtos.html">Produtos</a>
+        <a href="contato.html">Contato</a>
+        <a href="cadastro.html">Cadastrar</a>
+    </nav>
+
+    <main>
+        <section>
+            <h2>Gerenciar produtos</h2>
+
+            <div id="listaGerenciar">
+                Carregando os produtos...
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Ctechon - Trabalho da faculdade</p>
+    </footer>
+
+        <script>
+        async function carregarProdutos() {
+            let lista = document.getElementById("listaGerenciar");
+
+            try {
+                let resposta = await fetch("php/gerenciar_produtos.php");
+                let produtos = await resposta.json();
+
+                lista.innerHTML = "";
+
+                produtos.forEach(function(produto) {
+                    let item = document.createElement("div");
+                    item.className = "produto";
+
+                    let nome = document.createElement("h3");
+                    nome.textContent = produto.nome;
+
+                    let preco = document.createElement("p");
+                    preco.textContent = Number(produto.preco).toLocaleString("pt-BR", {
+                        style: "currency",
+                        currency: "BRL"
+                    });
+
+
+                    // cria  o botão de editar
+                    let botaoEditar = document.createElement("button");
+                    botaoEditar.textContent = "Editar";
+
+                    // faz o botão abrir a página de edição
+                    botaoEditar.addEventListener("click", function() {
+                        window.location.href = "editar.html?id=" + produto.id;
+                    });
+
+                    // adiciona os elementos ao produto e botao para excluir
+
+                    item.appendChild(nome);
+                    item.appendChild(preco);
+                    item.appendChild(botaoEditar);
+
+                    // Criando o botão de excluir
+                    let botaoExcluir = document.createElement("button");
+                    botaoExcluir.textContent = "Excluir";
+
+                    // Excluindo o produto quando clicar
+                    botaoExcluir.addEventListener("click", async function() {
+                        let confirmar = confirm("Deseja excluir este produto?");
+
+                        if (confirmar) {
+                            let dados = new FormData();
+                            dados.append("id", produto.id);
+
+                            let resposta = await fetch("php/excluir_produto.php", {
+                                method: "POST",
+                                body: dados
+                            });
+
+                            let mensagem = await resposta.text();
+
+                            alert(mensagem);
+
+                            carregarProdutos();
+                        }
+                    });
+
+                    item.appendChild(botaoExcluir);
+                    lista.appendChild(item);
+
+
+                });
+
+            } catch (erro) {
+                lista.textContent = "Erro ao carregar os produtos.";
+                console.log(erro);
+            }
+        }
+
+        carregarProdutos();
+        </script>
+</body>
+</html>
